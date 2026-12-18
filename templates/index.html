@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>府城發展大戰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f5f4;--ink:#16293a;--blue:#1f4f8a;--green:#2e7d5b;--brick:#b04a2f;--gold:#8a6d12;--line:#c9d4d8;--muted:#5a6d7c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+header{background:var(--blue);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;
+ background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px}
+header h1{font-size:1.6rem;font-weight:900;letter-spacing:.08em;margin-right:auto}
+.meta{display:flex;gap:18px;font-size:.92rem}
+.meta b{font-size:1.15rem}
+.btn{background:var(--ink);color:#fff;border:0;padding:.55em 1.1em;cursor:pointer}
+.btn:hover{background:#0c1822}
+.btn.alt{background:transparent;border:1px solid currentColor}
+header .btn{background:#fff;color:var(--blue)}
+header .btn.alt{background:transparent;color:#fff}
+main{display:grid;grid-template-columns:minmax(260px,320px) 1fr minmax(240px,300px);gap:20px;padding:20px;max-width:1400px;margin:auto}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+h2{font-size:1.15rem;margin-bottom:10px}
+.pl{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);padding:12px;margin-bottom:12px}
+.pl.on{box-shadow:0 0 0 2px var(--c)}
+.pl h3{font-size:1rem;display:flex;justify-content:space-between;gap:8px}
+.pl h3 span{font:500 .8rem "Noto Sans TC";color:var(--c)}
+.g{display:grid;grid-template-columns:2.6em 1fr 2.4em;gap:8px;align-items:center;font-size:.85rem;margin-top:6px}
+.g b{text-align:right}
+.bar{height:10px;background:#e3eaec;position:relative}
+.bar i{display:block;height:100%;max-width:100%}
+.bar.eco i{background:var(--green)}.bar.cul i{background:var(--blue)}
+.bar.eco::after{content:"";position:absolute;left:25%;top:-3px;bottom:-3px;border-left:2px dashed var(--brick)}
+.low{color:var(--brick);font-size:.8rem;margin:4px 0 0}
+.terr{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.terr em{font-style:normal;font-size:.75rem;padding:1px 6px;background:#eef2f3;border-left:3px solid var(--t)}
+.legend{font-size:.8rem;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);padding:14px;margin-bottom:16px}
+.event{border-left:6px solid var(--gold)}
+.event h3{font-size:1rem}
+.event p,.panel p{margin:4px 0 0}
+.hand{display:flex;flex-wrap:wrap;gap:12px}
+.card{width:200px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--t);padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;perspective:900px;transition:box-shadow .2s,transform .2s}.card.sel{animation:cardFlip .62s ease both}.card-photo{width:100%;height:132px;object-fit:cover;border-radius:4px;display:block;background:#e5ecec}.card .photo-zoom{padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%}.card .photo-zoom:focus-visible{outline:3px solid var(--brick);outline-offset:2px}@keyframes cardFlip{0%{transform:rotateY(0)}45%{transform:rotateY(90deg) scale(.96)}100%{transform:rotateY(360deg)}}
+.card:hover{border-color:var(--t)}
+.card.sel{outline:3px solid var(--ink)}
+.card h3{font-size:.98rem;line-height:1.35}
+.card small{color:var(--muted);line-height:1.5}
+.chips{display:flex;gap:6px;font-size:.82rem;font-weight:500}
+.chips span{padding:0 6px;background:#eef2f3}
+.chips .p{color:var(--green)}.chips .n{color:var(--brick)}
+.ecology{--t:var(--green)}.culture{--t:var(--blue)}.skill{--t:var(--brick)}
+.act{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.act .btn.tg{background:var(--brick)}
+.cover{padding:28px;text-align:center;border:2px dashed var(--line);color:var(--muted)}
+.log{list-style:none;margin:0;padding:0;font-size:.88rem;max-height:540px;overflow:auto}
+.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+dialog{border:2px solid var(--ink);padding:22px;width:min(660px,92vw);background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(10,25,40,.62)}
+dialog h2{font-size:1.3rem}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--ink);background:#fff;padding:.3em .9em;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.codex{max-height:55vh;overflow:auto;display:grid;gap:8px}
+.codex div{border-left:4px solid var(--t,var(--gold));padding:8px 10px;font-size:.9rem;display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center}.codex img{width:92px;height:76px;object-fit:cover;border-radius:4px}.zoom-image{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:6px;background:#edf1f1}.zoom-caption{margin:10px 0 0;font-weight:700}
+.rank{padding-left:1.2em}.rank li{margin:6px 0}
+.out{color:var(--brick)}
+.opt{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.opt label{border:1px solid var(--ink);padding:.4em 1em;cursor:pointer}
+.opt input:checked+span{font-weight:700}
+.opt label:has(input:checked){background:var(--ink);color:#fff}
+.opt input{position:absolute;opacity:0}
+.opt label:has(input:focus-visible){outline:3px solid var(--brick)}
+#err{color:var(--brick);min-height:1.5em;margin:0 20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>府城發展大戰</h1>
+  <div class="meta">
+    <span>第 <b id="round">1</b> 輪</span>
+    <span>主牌堆 <b id="deck">0</b> 張</span>
+  </div>
+  <button class="btn" id="codexBtn">卡牌圖鑑</button>
+  <button class="btn alt" id="newBtn">新遊戲</button>
+</header>
+<p id="err" role="alert"></p>
+<main>
+  <section aria-label="玩家">
+    <h2>玩家領地</h2>
+    <div id="players"></div>
+    <p class="legend">綠條為生態分，藍條為文化分。紅色虛線是生態 5 分：牌堆抽完時低於這條線的玩家會被淘汰。</p>
+  </section>
+  <section aria-label="牌桌">
+    <div class="panel event" id="event"></div>
+    <h2 id="turn"></h2>
+    <div id="hand"></div>
+    <div class="act" id="act"></div>
+  </section>
+  <section aria-label="紀錄">
+    <h2>遊戲紀錄</h2>
+    <ul class="log" id="log"></ul>
+  </section>
+</main>
+
+<dialog id="newDlg">
+  <h2>開始新遊戲</h2>
+  <p>選擇規劃師人數，大家輪流在同一個畫面上出牌。</p>
+  <form method="dialog" id="newForm">
+    <div class="opt" role="radiogroup" aria-label="玩家人數">
+      <label><input type="radio" name="n" value="2" checked><span>2 人</span></label>
+      <label><input type="radio" name="n" value="3"><span>3 人</span></label>
+      <label><input type="radio" name="n" value="4"><span>4 人</span></label>
+    </div>
+    <button class="btn" value="ok">開始遊戲</button>
+    <button class="btn alt" value="cancel" style="color:var(--ink)">取消</button>
+  </form>
+</dialog>
+
+<dialog id="turnDlg">
+  <div id="turnBody"></div>
+  <p><button class="btn" id="turnOk"></button></p>
+</dialog>
+
+<dialog id="overDlg">
+  <h2 id="overTitle"></h2>
+  <ol class="rank" id="rank"></ol>
+  <p><button class="btn" id="againBtn">再玩一場</button></p>
+</dialog>
+
+<dialog id="imageDlg">
+  <img id="zoomImage" class="zoom-image" alt="台南景點卡牌圖片">
+  <p id="zoomCaption" class="zoom-caption"></p>
+  <p><button class="btn alt" style="color:var(--ink)" id="imageClose">關閉</button></p>
+</dialog>
+
+<dialog id="codexDlg">
+  <h2>卡牌圖鑑</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="codex" id="codexList"></div>
+  <p><button class="btn alt" style="color:var(--ink)" id="codexClose">關閉</button></p>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sign = n => (n > 0 ? "+" : "") + n;
+
+// 每個瀏覽器有自己的遊戲 ID，後端依此分開不同訪客的遊戲
+let gid = null;
+try { gid = localStorage.getItem("tn_gid"); } catch (e) {}
+if (!gid) {
+  gid = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "");
+  try { localStorage.setItem("tn_gid", gid); } catch (e) {}
+}
+
+async function api(path, body) {
+  const res = await fetch(path, {
+    method: body ? "POST" : "GET",
+    headers: { "Content-Type": "application/json", "X-Game-Id": gid },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "發生錯誤，請再試一次");
+  return data;
+}
+
+let S = null, sel = null, cover = false;
+
+function showErr(m) { $("#err").textContent = m || ""; }
+
+function cardHtml(c, i) {
+  const chips = c.type === "skill"
+    ? ""
+    : `<div class="chips"><span class="${c.eco >= 0 ? "p" : "n"}">生態 ${sign(c.eco)}</span><span class="${c.cul >= 0 ? "p" : "n"}">文化 ${sign(c.cul)}</span></div>`;
+  const kind = { ecology: "生態卡", culture: "文化卡", skill: "技能卡" }[c.type];
+  return `<button class="card ${c.type}${i === sel ? " sel" : ""}" data-i="${i}" aria-pressed="${i === sel}">
+    <img class="card-photo photo-zoom" role="button" tabindex="0" src="${esc(c.image || "/static/images/tainan_10.webp")}" alt="放大${esc(c.name)}景點圖片" loading="lazy">
+    <h3>${esc(c.name)}</h3><small>${kind}</small>${chips}<small>${esc(c.desc)}</small></button>`;
+}
+
+function render() {
+  $("#round").textContent = S.round_num;
+  $("#deck").textContent = S.main_deck_count;
+
+  $("#players").innerHTML = S.players.map(p => {
+    const cur = p.id === S.current_player_idx && !S.game_over;
+    const terr = p.territory.map(c => `<em class="${c.type}" style="--t:var(--${c.type === "ecology" ? "green" : "blue"})">${esc(c.name)}</em>`).join("");
+    return `<article class="pl${cur ? " on" : ""}" style="--c:${p.color}">
+      <h3>${esc(p.name)}<span>${cur ? "行動中" : ""}</span></h3>
+      <div class="g">生態<div class="bar eco"><i style="width:${Math.max(0, p.eco_score) / 20 * 100}%"></i></div><b>${p.eco_score}</b></div>
+      <div class="g">文化<div class="bar cul"><i style="width:${Math.max(0, p.cul_score) / 20 * 100}%"></i></div><b>${p.cul_score}</b></div>
+      ${p.eco_score < 5 ? '<p class="low">生態分低於 5，目前會被淘汰</p>' : ""}
+      <div class="terr">${terr || '<span class="legend">尚未建設任何地景</span>'}</div></article>`;
+  }).join("");
+
+  const ev = S.current_event;
+  $("#event").innerHTML = ev
+    ? `<h3>最近事件：${esc(ev.name)}</h3><p>${esc(ev.desc)}</p>`
+    : `<h3>事件卡</h3><p>每位玩家都出過牌後，就會翻開一張事件卡，影響所有人。</p>`;
+
+  $("#log").innerHTML = S.logs.map(l => `<li>${esc(l)}</li>`).join("");
+
+  const p = S.players[S.current_player_idx];
+  if (S.game_over) {
+    $("#turn").textContent = "遊戲結束";
+    $("#hand").innerHTML = '<div class="cover">牌堆已抽完，結算完成。</div>';
+    $("#act").innerHTML = '<button class="btn" id="again2">再玩一場</button>';
+    $("#again2").onclick = () => $("#newDlg").showModal();
+    return;
+  }
+  $("#turn").textContent = `輪到 ${p.name}`;
+  if (cover) {
+    $("#hand").innerHTML = '<div class="cover">請先把畫面交給下一位玩家，再繼續。</div>';
+    $("#act").innerHTML = "";
+    return;
+  }
+  $("#hand").innerHTML = `<div class="hand">${p.hand.map(cardHtml).join("")}</div>`;
+  $("#hand").querySelectorAll(".card").forEach(b => {
+    b.onclick = () => { sel = +b.dataset.i; render(); };
+    const zoom = b.querySelector(".photo-zoom");
+    const open = e => { e.stopPropagation(); const c = p.hand[+b.dataset.i]; showImage(c); };
+    zoom.onclick = open; zoom.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } };
+  });
+  renderActions(p);
+}
+
+function renderActions(p) {
+  const box = $("#act");
+  const c = sel === null ? null : p.hand[sel];
+  if (!c) { box.innerHTML = '<span class="legend">選一張手牌，再按下出牌。出牌後會自動補一張。</span>'; return; }
+  if (c.type === "skill" && c.target === "single") {
+    const others = S.players.filter(x => x.id !== p.id);
+    box.innerHTML = '<span>選擇目標：</span>' + others.map(o => `<button class="btn tg" data-t="${o.id}">對 ${esc(o.name)} 使用</button>`).join("");
+    box.querySelectorAll("button").forEach(b => b.onclick = () => play(sel, +b.dataset.t));
+  } else {
+    box.innerHTML = `<button class="btn" id="go">打出【${esc(c.name)}】</button>`;
+    $("#go").onclick = () => play(sel, null);
+  }
+}
+
+async function play(idx, target) {
+  showErr("");
+  const actor = S.players[S.current_player_idx];
+  try {
+    S = await api("/api/play_card", { card_index: idx, target_player_id: target });
+  } catch (e) { showErr(e.message); return; }
+  sel = null;
+  const a = S.last_animation;
+  if (S.game_over) { cover = false; render(); showOver(); return; }
+  cover = true; render();
+  const who = S.players[a.player_id].name;
+  const tgt = a.target_id !== null && a.target_id !== undefined ? `（目標：${esc(S.players[a.target_id].name)}）` : "";
+  $("#turnBody").innerHTML = `<h2>${esc(who)} 打出了【${esc(a.card.name)}】${tgt}</h2><p>${esc(a.card.desc)}</p>` +
+    (a.event_triggered ? `<div class="panel event"><h3>本輪事件：${esc(a.event_triggered.name)}</h3><p>${esc(a.event_triggered.desc)}</p></div>` : "");
+  $("#turnOk").textContent = `換 ${S.players[S.current_player_idx].name} 行動`;
+  $("#turnDlg").showModal();
+}
+
+$("#turnOk").onclick = () => { $("#turnDlg").close(); cover = false; render(); };
+
+function showOver() {
+  const alive = S.ranking.filter(p => !p.eliminated);
+  $("#overTitle").textContent = alive.length ? `${alive[0].name} 獲勝！` : "全體被環保淘汰";
+  $("#rank").innerHTML = S.ranking.map(p =>
+    `<li class="${p.eliminated ? "out" : ""}">${esc(p.name)}：總分 ${p.total_score}（生態 ${p.eco_score}／文化 ${p.cul_score}）${p.eliminated ? "，生態分低於 5 被淘汰" : ""}</li>`).join("");
+  $("#overDlg").showModal();
+}
+
+async function startGame(n) {
+  showErr("");
+  try { S = await api("/api/new_game", { num_players: n }); } catch (e) { showErr(e.message); return; }
+  sel = null; cover = false; render();
+}
+
+$("#newBtn").onclick = () => $("#newDlg").showModal();
+$("#againBtn").onclick = () => { $("#overDlg").close(); $("#newDlg").showModal(); };
+$("#newForm").addEventListener("submit", e => {
+  if (e.submitter && e.submitter.value === "ok") startGame(+new FormData(e.target).get("n"));
+});
+
+// 卡牌圖鑑
+let codex = null, tab = "ecology";
+const TABS = { ecology: "生態卡", culture: "文化卡", skill: "技能卡", event: "事件卡" };
+function renderCodex() {
+  $("#tabs").innerHTML = Object.entries(TABS).map(([k, v]) => `<button data-k="${k}" aria-pressed="${k === tab}">${v}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.k; renderCodex(); });
+  $("#codexList").innerHTML = codex[tab].map(c => {
+    const s = c.type === "ecology" || c.type === "culture" ? `（生態 ${sign(c.eco)}／文化 ${sign(c.cul)}）` : "";
+    return `<div class="${c.type || ""}"><img src="${esc(c.image || "/static/images/tainan_10.webp")}" alt="${esc(c.name)}景點照片" loading="lazy"><span><b>${esc(c.name)}</b>${s}<br><small>${esc(c.desc)}</small><br><button class="btn alt codex-zoom" style="color:var(--ink);margin-top:6px;padding:.2em .7em" data-name="${esc(c.name)}" data-image="${esc(c.image || "/static/images/tainan_10.webp")}">放大圖片</button></span></div>`;
+  }).join("");
+  $("#codexList").querySelectorAll(".codex-zoom").forEach(b => b.onclick = () => showImage({name:b.dataset.name,image:b.dataset.image}));
+}
+$("#codexBtn").onclick = async () => {
+  try { if (!codex) codex = await api("/api/codex"); } catch (e) { showErr(e.message); return; }
+  renderCodex(); $("#codexDlg").showModal();
+};
+$("#codexClose").onclick = () => $("#codexDlg").close();
+
+function showImage(c) { $("#zoomImage").src = c.image || "/static/images/tainan_10.webp"; $("#zoomImage").alt = `${c.name}景點照片`; $("#zoomCaption").textContent = c.name; $("#imageDlg").showModal(); }
+$("#imageClose").onclick = () => $("#imageDlg").close();
+api("/api/state").then(s => { S = s; render(); if (S.game_over) showOver(); }).catch(e => showErr(e.message));
+</script>
+</body>
+</html>
